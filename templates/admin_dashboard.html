@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block body %}
+<h2>Admin Dashboard</h2>
+<a class="btn btn-success mb-3" href="{{ url_for('admin_add_book') }}">Add Book</a>
+<h4>Books</h4>
+<table class="table">
+<thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Copies</th></tr></thead>
+<tbody>
+{% for b in books %}
+<tr><td>{{ b.book_id }}</td><td>{{ b.title }}</td><td>{{ b.author.name if b.author else '' }}</td><td>{{ b.copies_available }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h4>Members</h4>
+<table class="table">
+<thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead>
+<tbody>
+{% for m in members %}
+<tr><td>{{ m.member_id }}</td><td>{{ m.name }}</td><td>{{ m.email }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h4>Recent Transactions</h4>
+<table class="table">
+<thead><tr><th>ID</th><th>Member</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th></tr></thead>
+<tbody>
+{% for t in transactions %}
+<tr><td>{{ t.transaction_id }}</td><td>{{ t.member.name }}</td><td>{{ t.book.title }}</td><td>{{ t.borrow_date }}</td><td>{{ t.due_date }}</td><td>{{ t.status }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

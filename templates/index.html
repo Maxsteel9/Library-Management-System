@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Available Books</h1>
+<div class="row">
+  {% for book in books %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ book.title }}</h5>
+        <p class="card-text">Author: {{ book.author.name if book.author else 'Unknown' }}</p>
+        <p class="card-text">Available: {{ book.copies_available }}</p>
+        <form method="post" action="{{ url_for('borrow', book_id=book.book_id) }}">
+          <button class="btn btn-primary" type="submit">Borrow</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
